@@ -56,6 +56,32 @@ uv tool install <tool>
  npm config set prefix "${HOME}/.npm-packages"
 ```
 
+### Pi + OpenCode Go
+
+`local/.local/scripts/opencode-go-key.py` (stowed to
+`~/.local/scripts/opencode-go-key.py`) prints the active OpenCode access
+token so Pi can use an OpenCode Go login through its built-in
+`opencode-go` provider. It contains no secret; it reads whatever
+`opencode auth login` stored on that machine.
+
+One-time registration on each machine (never commit `~/.pi/agent/auth.json`,
+it holds credentials):
+
+```sh
+opencode auth login   # pick OpenCode Go / Zen
+stow local -t ~/      # or: ln -s "$PWD/local/.local/scripts/opencode-go-key.py" ~/.local/scripts/
+python3 - <<'PY'
+import json, os, pathlib
+p = pathlib.Path.home() / ".pi/agent/auth.json"
+auth = json.loads(p.read_text()) if p.exists() else {}
+script = str(pathlib.Path.home() / ".local/scripts/opencode-go-key.py")
+auth["opencode-go"] = {"type": "api_key", "key": f"!{script}"}
+p.write_text(json.dumps(auth, indent=2) + "\n")
+os.chmod(p, 0o600)
+PY
+pi auth check --provider opencode-go   # expect {"status":"ready", ...}
+```
+
 ## Resources
 
 - <https://www.youtube.com/@teej_dv>
