@@ -6,21 +6,17 @@ vim.o.autoread = true -- Required for `opts.events.reload`
 
 -- Recommended/example keymaps
 vim.keymap.set({ "n", "x" }, "<leader>oa", function()
-  require("opencode").ask("@this: ", { submit = true })
-end, { desc = "Ask opencode…" })
+  require("opencode").ask "@this: "
+end, { desc = "Ask OpenCode…" })
 vim.keymap.set({ "n", "x" }, "<leader>oe", function()
   require("opencode").select()
-end, { desc = "Execute opencode action…" })
-vim.keymap.set({ "n", "t" }, "<C-.>", function()
-  require("opencode").toggle()
-end, { desc = "Toggle opencode" })
-
+end, { desc = "Select OpenCode…" })
 vim.keymap.set({ "n", "x" }, "go", function()
-  return require("opencode").operator "@this "
-end, { desc = "Add range to opencode", expr = true })
-vim.keymap.set("n", "goo", function()
-  return require("opencode").operator "@this " .. "_"
-end, { desc = "Add line to opencode", expr = true })
+  return require("opencode").operator "@this"
+end, { desc = "Send range to OpenCode", expr = true })
+vim.keymap.set({ "n" }, "goo", function()
+  return require("opencode").operator "@this" .. "_"
+end, { desc = "Send line to OpenCode", expr = true })
 
 vim.keymap.set("n", "<S-C-u>", function()
   require("opencode").command "session.half.page.up"
@@ -30,5 +26,5 @@ vim.keymap.set("n", "<S-C-d>", function()
 end, { desc = "Scroll opencode down" })
 
 -- You may want these if you use the opinionated `<C-a>` and `<C-x>` keymaps above — otherwise consider `<leader>o…` (and remove terminal mode from the `toggle` keymap)
-vim.keymap.set("n", "+", "<C-a>", { desc = "Increment under cursor", noremap = true })
-vim.keymap.set("n", "-", "<C-x>", { desc = "Decrement under cursor", noremap = true })
+-- vim.keymap.set("n", "+", "<C-a>", { desc = "Increment under cursor", noremap = true })
+-- vim.keymap.set("n", "-", "<C-x>", { desc = "Decrement under cursor", noremap = true })

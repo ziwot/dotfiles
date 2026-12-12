@@ -1,7 +1,8 @@
 return {
+
   {
     "nickjvandyke/opencode.nvim",
-    version = "*", -- Latest stable release
+    -- Defaults to "main", supporting OpenCode v2.
     dependencies = {
       {
         -- `snacks.nvim` integration is recommended, but optional

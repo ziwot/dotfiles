@@ -8,4 +8,11 @@ return {
   "mbbill/undotree",
   "tpope/vim-fugitive",
   "sindrets/diffview.nvim",
+  {
+    "carderne/pi-nvim",
+
+    config = function()
+      require "custom.pi"
+    end,
+  },
 }
