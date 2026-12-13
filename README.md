@@ -69,6 +69,13 @@ stow pi -t ~/
 `prompts/init.md` is the OpenCode `/init` equivalent: `/init [focus]` asks Pi to
 write or update the project's `AGENTS.md`.
 
+`packages` also pulls in `@narumitw/pi-plan-mode`, the read-only planning mode:
+/plan to enter it, answer the questionnaire, review and approve the plan, then
+pick a handoff. Reinstall on a fresh machine with
+`pi install npm:@narumitw/pi-plan-mode` (it rewrites this settings.json, so
+commit only the added `packages` entry). Its own settings live in
+`~/.pi/agent/pi-plan-mode.json`, which is not tracked here.
+
 Pi writes `lastChangelogVersion`, `extensionChangelogVersions` and
 `radiusIntroShown` into `settings.json` on updates. Writes follow the stow
 symlink, so those keys show up as repo changes: drop them before committing.
