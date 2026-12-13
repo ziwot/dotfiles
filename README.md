@@ -59,11 +59,15 @@ uv tool install <tool>
 ### Pi
 
 The `pi` package covers `~/.pi/agent/settings.json` (default model/provider,
-theme, `packages` list of extensions) and `~/.pi/agent/themes/`.
+theme, `packages` list of extensions), `~/.pi/agent/themes/` and
+`~/.pi/agent/prompts/`.
 
 ```sh
 stow pi -t ~/
 ```
+
+`prompts/init.md` is the OpenCode `/init` equivalent: `/init [focus]` asks Pi to
+write or update the project's `AGENTS.md`.
 
 Pi writes `lastChangelogVersion`, `extensionChangelogVersions` and
 `radiusIntroShown` into `settings.json` on updates. Writes follow the stow
