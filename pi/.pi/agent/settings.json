@@ -7,7 +7,6 @@
   "packages": [
     "npm:pi-nvim",
     "npm:pi-freeflow",
-    "npm:pi-mistral-native",
     "npm:@narumitw/pi-plan-mode"
   ]
 }
