@@ -1,0 +1,12 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "theme": "gruvbox-dark",
+  "hideThinkingBlock": false,
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash",
+  "packages": [
+    "npm:pi-nvim",
+    "npm:pi-freeflow",
+    "npm:pi-mistral-native"
+  ]
+}

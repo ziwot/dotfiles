@@ -56,6 +56,23 @@ uv tool install <tool>
  npm config set prefix "${HOME}/.npm-packages"
 ```
 
+### Pi
+
+The `pi` package covers `~/.pi/agent/settings.json` (default model/provider,
+theme, `packages` list of extensions) and `~/.pi/agent/themes/`.
+
+```sh
+stow pi -t ~/
+```
+
+Pi writes `lastChangelogVersion`, `extensionChangelogVersions` and
+`radiusIntroShown` into `settings.json` on updates. Writes follow the stow
+symlink, so those keys show up as repo changes: drop them before committing.
+
+Never stow or commit `auth.json`, `token`, `models-store.json`, `sessions/`,
+`install/`, `npm/`, `bin/` or the `pi-freeflow*` state files (the relay state
+contains an auth token).
+
 ### Pi + OpenCode Go
 
 `local/.local/scripts/opencode-go-key.py` (stowed to
